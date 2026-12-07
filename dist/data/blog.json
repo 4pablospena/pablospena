@@ -1,6 +1,36 @@
 {
   "posts": [
     {
+      "slug": "agentes-para-cambiar-de-proyecto",
+      "title": "Agentes para cambiar de proyecto sin perder el contexto",
+      "summary": "Cada reunión deja una cola de trabajo alrededor. Hace un mes y medio rediseñé ese ciclo con agentes que preparan, documentan y proponen, mientras las decisiones siguen siendo mías.",
+      "date": "2026-12-07",
+      "category": "trabajo",
+      "minutes": 4,
+      "url": "/blog/agentes-para-cambiar-de-proyecto/",
+      "cover": "/assets/uploads/agentes-contexto.webp#portada"
+    },
+    {
+      "slug": "auditar-tambien-es-construir",
+      "title": "Auditar también es parte de construir",
+      "summary": "Revisamos de arriba abajo una aplicación que creíamos bien organizada y encontramos bastante que mejorar. Lo que me llevo sobre construir rápido con IA y pararse a mirar atrás.",
+      "date": "2026-12-07",
+      "category": "trabajo",
+      "minutes": 3,
+      "url": "/blog/auditar-tambien-es-construir/",
+      "cover": "/assets/uploads/auditar-es-construir.webp#portada"
+    },
+    {
+      "slug": "claude-y-codex-en-el-mismo-equipo",
+      "title": "Claude y Codex, en el mismo equipo",
+      "summary": "Mi cuota de IA se acababa cada vez antes. En lugar de saltar de una herramienta a otra, los he puesto a trabajar juntos: un modelo hace, otro aconseja y otro revisa.",
+      "date": "2026-12-07",
+      "category": "trabajo",
+      "minutes": 4,
+      "url": "/blog/claude-y-codex-en-el-mismo-equipo/",
+      "cover": "/assets/uploads/claude-y-codex.webp#portada"
+    },
+    {
       "slug": "trazo-una-pizarra-para-mis-agentes",
       "title": "Trazo: una pizarra para trabajar con mis agentes de IA",
       "summary": "Qué estoy explorando con Trazo: un lienzo basado en Excalidraw que conecta mis dibujos con Codex, Cursor y Claude Code mediante MCP.",

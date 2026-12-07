@@ -21,7 +21,7 @@ export async function build(root = fileURLToPath(new URL('../', import.meta.url)
   for (const [index, post] of posts.entries()) {
     const directory = join(blogDirectory, post.slug);
     await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, 'index.html'), blogArticle(post, index + 1));
+    await writeFile(join(directory, 'index.html'), blogArticle(post, { newer: posts[index - 1], older: posts[index + 1] }));
   }
   await writeFile(join(root, 'dist/data/blog.json'), JSON.stringify({ posts: posts.map(({ html, ...post }) => post) }, null, 2) + '\n');
   const snapshot = JSON.parse(await readFile(join(root, 'dist/data/projects.json'), 'utf8'));

@@ -1,0 +1,46 @@
+/* Un solo sistema de controles para la portada y el blog. Se carga el último.
+   Principal: relleno cálido. Secundario: borde fino. Selección: relleno verde.
+   Enlace de texto: subrayado. Radio único. */
+:root { --ctl-radius: 4px; --ctl-line: #ffffff24; --ctl-accent: #b7c3b0; --ctl-warm: #e5a974; --ctl-h: 36px; }
+@media (max-width: 600px), (pointer: coarse) { :root { --ctl-h: 44px; } }
+
+/* Foco */
+:root :is(a, button, input, summary):focus-visible { outline: 2px solid var(--ctl-accent); outline-offset: 2px; }
+
+/* Barra de los paneles y botón de cerrar */
+:root.scene-ready .content-modal .modal-toolbar { height: 56px; padding: 0 10px 0 24px; }
+:root.scene-ready .content-modal .modal-close { display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: var(--ctl-h); height: var(--ctl-h); margin-left: auto; padding: 0 12px; border: 1px solid var(--ctl-line); border-radius: var(--ctl-radius); background: none; color: #d5dcdd; font: 500 13px/1 'Manrope', sans-serif; }
+:root.scene-ready .content-modal .modal-close span { margin: 0; font-size: 18px; line-height: 1; vertical-align: 0; color: inherit; }
+:root.scene-ready .content-modal .modal-close:is(:hover, :focus-visible) { border-color: var(--ctl-accent); background: none; color: #fff; }
+
+/* Principal y secundarios de la portada */
+:root.scene-ready .hero-cta button { border-radius: var(--ctl-radius); font-size: 13px; }
+:root .social-links a { border-color: var(--ctl-line); border-radius: var(--ctl-radius); }
+:root .social-links a:is(:hover, :focus-visible) { border-color: var(--ctl-accent); color: #fff; background: none; }
+
+/* Selectores: filtros de proyectos y del blog, pestañas de GitHub */
+:root.scene-ready .modal-body .deck-tabs { gap: 4px; padding: 0 0 12px; }
+:root :is(.project-filters, .journal-filters, .scene-ready .modal-body .deck-tabs) button { flex: none; min-height: var(--ctl-h); margin: 0; padding: 0 14px; border: 1px solid transparent; border-radius: var(--ctl-radius); background: none; color: #b9c3c7; font: 500 13px/1 'Manrope', sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
+:root :is(.project-filters, .journal-filters, .scene-ready .modal-body .deck-tabs) button:hover { border-color: var(--ctl-line); color: #fff; }
+:root :is(.project-filters, .journal-filters, .scene-ready .modal-body .deck-tabs) button:is([aria-pressed=true], [aria-selected=true]) { border-color: var(--ctl-accent); background: var(--ctl-accent); color: #141c21; }
+
+/* Campo de búsqueda */
+:root .journal-search { min-height: var(--ctl-h); border-color: var(--ctl-line); border-radius: var(--ctl-radius); font-size: 14px; }
+
+/* Enlaces de texto */
+:root :is(.scene-ready .modal-body .text-link, .scene-ready .modal-body .live-foot a, .project-entry-links a, .back-link) { font: 500 13px/1.5 'Manrope', sans-serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+:root :is(.scene-ready .modal-body .text-link, .scene-ready .modal-body .live-foot a, .project-entry-links a, .back-link):hover { color: #fff; }
+
+/* Tarjetas pulsables y etiquetas */
+:root :is(.scene-ready .modal-body .contact-links > a, .scene-ready .modal-body .gh-repo, .article-more a) { border: 1px solid var(--ctl-line); border-radius: var(--ctl-radius); }
+:root :is(.scene-ready .modal-body .contact-links > a, .scene-ready .modal-body .gh-repo, .article-more a):hover { border-color: var(--ctl-accent); }
+:root.scene-ready .modal-body :is(.tags li, .tech-list > span, .role-foot > span, .explore-list li) { border-radius: var(--ctl-radius); }
+
+/* Sección actual en la cabecera del blog, como en la portada */
+:root .site-header nav a[aria-current] { box-shadow: inset 0 -1px var(--ctl-accent); }
+
+/* En móvil los cuatro filtros de proyectos caben en una fila */
+@media (max-width: 600px) {
+  :root .project-filters { gap: 2px; }
+  :root.scene-ready .modal-body .project-filters button { padding: 0 6px; }
+}

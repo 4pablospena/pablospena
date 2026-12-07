@@ -15,17 +15,17 @@
       reposTitle: 'repositorios',
       year: 'último año',
       tabs: ['resumen', 'reciente', 'repos'],
-      stats: ['contribuciones · último año', 'días con actividad', 'racha más larga', 'repos públicos'],
+      stats: ['contribuciones, último año', 'días con actividad', 'racha más larga', 'repos públicos'],
       days: n => `${n} ${n === 1 ? 'día' : 'días'}`,
-      contributions: (n, date) => `${n} ${n === 1 ? 'contribución' : 'contribuciones'} · ${date}`,
+      contributions: (n, date) => `${n} ${n === 1 ? 'contribución' : 'contribuciones'}, ${date}`,
       less: 'menos', more: 'más',
       langs: 'lenguajes en mis repositorios',
       loading: 'Cargando actividad…',
       error: 'GitHub no responde ahora mismo. El código sigue ahí.',
-      source: 'en vivo · API pública de GitHub',
-      profile: 'perfil en GitHub ↗',
+      source: 'Datos de la API pública de GitHub',
+      profile: 'Perfil en GitHub',
       noDescription: 'Sin descripción, de momento.',
-      lastPush: (when, repo) => `Último push ${when} · ${repo}`,
+      lastPush: (when, repo) => `Último push ${when}, ${repo}`,
       homeTotal: 'contribuciones en el último año',
       homeActive: n => `${n} días con actividad`,
       events: {
@@ -61,17 +61,17 @@
       reposTitle: 'repositories',
       year: 'last year',
       tabs: ['overview', 'recent', 'repos'],
-      stats: ['contributions · last year', 'active days', 'longest streak', 'public repos'],
+      stats: ['contributions, last year', 'active days', 'longest streak', 'public repos'],
       days: n => `${n} ${n === 1 ? 'day' : 'days'}`,
-      contributions: (n, date) => `${n} ${n === 1 ? 'contribution' : 'contributions'} · ${date}`,
+      contributions: (n, date) => `${n} ${n === 1 ? 'contribution' : 'contributions'}, ${date}`,
       less: 'less', more: 'more',
       langs: 'languages across my repositories',
       loading: 'Loading activity…',
       error: 'GitHub is not answering right now. The code is still there.',
-      source: 'live · GitHub public API',
-      profile: 'GitHub profile ↗',
+      source: 'Data from the GitHub public API',
+      profile: 'GitHub profile',
       noDescription: 'No description, for now.',
-      lastPush: (when, repo) => `Last push ${when} · ${repo}`,
+      lastPush: (when, repo) => `Last push ${when}, ${repo}`,
       homeTotal: 'contributions in the last year',
       homeActive: n => `${n} active days`,
       events: {
@@ -310,7 +310,7 @@
       item.style.setProperty('--i', i);
       const link = el('a', 'gh-repo-name', repo.name);
       link.href = repo.html_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      const meta = el('span', 'gh-repo-meta', [repo.language, relative(repo.pushed_at, locale)].filter(Boolean).join(' · '));
+      const meta = el('span', 'gh-repo-meta', [repo.language, relative(repo.pushed_at, locale)].filter(Boolean).join(', '));
       item.append(link, el('p', '', repo.description || t.noDescription), meta);
       list.append(item);
     });
@@ -330,7 +330,7 @@
 
   function footLink(foot, text, href, label) {
     const note = el('span', 'live-source');
-    note.append(el('i', 'live-dot'), document.createTextNode(label));
+    note.append(document.createTextNode(label));
     const link = el('a', '', text);
     link.href = href;
     if (href.startsWith('https:')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
@@ -396,9 +396,15 @@
         const item = el('li', 'writing-item');
         item.style.setProperty('--i', i);
         const category = post.category === 'trabajo' ? (locale === 'en' ? 'work' : 'trabajo') : 'personal';
-        const meta = el('span', 'writing-meta', [category, post.date && shortDate(post.date, locale)].filter(Boolean).join(' · '));
+        const meta = el('span', 'writing-meta', [category, post.date && shortDate(post.date, locale)].filter(Boolean).join(', '));
         const link = el('a', 'writing-title', post.title);
         link.href = post.url;
+        if (post.cover) {
+          const cover = el('img', 'writing-cover');
+          cover.src = post.cover; cover.alt = '';
+          item.append(cover);
+          item.classList.add('has-cover');
+        }
         item.append(meta, link);
         if (post.summary) item.append(el('p', '', post.summary));
         list.append(item);
@@ -452,8 +458,8 @@
         filterProjects(section);
         if (source) {
           source.textContent = live
-            ? (locale === 'en' ? 'Public projects · latest available GitHub activity.' : 'Proyectos públicos · última actividad disponible en GitHub.')
-            : (locale === 'en' ? 'Saved catalog · available even if GitHub does not respond.' : 'Catálogo guardado · disponible aunque GitHub no responda.');
+            ? (locale === 'en' ? 'Public projects. Latest available GitHub activity.' : 'Proyectos públicos. Última actividad disponible en GitHub.')
+            : (locale === 'en' ? 'Saved catalog, available even if GitHub does not respond.' : 'Catálogo guardado, disponible aunque GitHub no responda.');
           // This copy is refreshed here when switching languages.
           source.removeAttribute('data-en');
         }
@@ -496,7 +502,7 @@
       const push = data.events.find(event => event.type === 'PushEvent' && !hiddenRepositories.has(event.repo.name.split('/').at(-1).toLowerCase()));
       const last = target.querySelector('.gh-home-last');
       last.replaceChildren();
-      if (push) last.append(el('i', 'live-dot'), document.createTextNode(t.lastPush(relative(push.created_at, locale), push.repo.name.replace(`${USER}/`, ''))));
+      if (push) last.append(document.createTextNode(t.lastPush(relative(push.created_at, locale), push.repo.name.replace(`${USER}/`, ''))));
       else last.textContent = t.homeActive(stats.active);
       target.hidden = false;
       target.setAttribute('aria-label', `${total} ${t.homeTotal}. ${last.textContent}`);

@@ -43,7 +43,9 @@ Validación del rediseño: nueve pruebas automatizadas, build y comprobación de
 
 Los artículos se editan en `content/posts/*.md` con el editor de código. Las imágenes se guardan en `dist/assets/uploads/`. El nombre del archivo determina la URL: `mi-articulo.md` se publica en `/blog/mi-articulo/`.
 
-El blog se presenta como un cuaderno con numeración grande, índice de títulos y metadatos en los márgenes. La ficha lateral sigue la nota enfocada; las páginas de lectura añaden un índice de apartados y progreso. En móvil el archivo se ordena en una columna. Las plantillas están en `lib/templates.mjs`, los estilos en `dist/blog.css` y las interacciones en `dist/blog.js`. Comparte las tipografías de la portada: Sora para los títulos, Manrope para la lectura y JetBrains Mono para los metadatos.
+El blog usa la misma cabecera y secciones que la portada y se lee en una sola columna. En la portada, «blog» abre un panel con las últimas notas. Las plantillas están en `lib/templates.mjs`, los estilos en `dist/blog.css` y los filtros en `dist/blog.js`. Para usar una imagen como portada, termina su ruta en `#portada`: se recorta la franja superior (pensada para el título dibujado) y se muestra también en los listados.
+
+`dist/controls.css` define los botones, filtros, enlaces y tarjetas de la portada y del blog. Se carga el último.
 
 ### Crear y editar un artículo
 
@@ -118,7 +120,6 @@ La navegación muestra únicamente puntos sobre el rostro. La preview está ocul
 
 Se retiran los puntos sobre la cara y el foco cálido de piel. La navegación pasa a un índice numerado en la barra inferior (scroll horizontal en móvil) que abre directamente cada panel.
 
-- `dist/fx.js`: el retrato está fijo y sin efectos sobre la cara. Cursor propio con ratón: un punto lima que sigue al puntero y un anillo que lo acompaña con retardo, crece sobre enlaces y botones y se encoge al hacer clic. En táctil y con movimiento reducido se usa el cursor normal. También el reloj en vivo de la cabecera y la entrada con fundido de la portada.
 - `dist/feeds.js`: paneles en vivo. «github» muestra contribuciones del último año (heatmap), días activos, racha más larga, lenguajes, actividad reciente y repositorios, a partir de la API pública de GitHub y de `github-contributions-api.jogruber.de`. Caché de 15 minutos en `localStorage`; si una fuente falla (por ejemplo, el límite de 60 peticiones/hora de la API sin autenticar) se reutilizan los últimos datos buenos, y si no hay ninguno se muestra un aviso y el enlace al perfil. La barra inferior muestra el último push.
 - `dist/live.css`: capa visual final (JetBrains Mono para metadatos, lima `#c9f25c`, esquinas rectas, estilos de los paneles en vivo).
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude y Codex, en el mismo equipo · Pablo Suárez Peña</title><meta name="description" content="Mi cuota de IA se acababa cada vez antes. En lugar de saltar de una herramienta a otra, los he puesto a trabajar juntos: un modelo hace, otro aconseja y otro revisa."><meta name="theme-color" content="#141c21">
+<link rel="canonical" href="https://www.pablospena.com/blog/claude-y-codex-en-el-mismo-equipo/"><meta property="og:type" content="article"><meta property="og:title" content="Claude y Codex, en el mismo equipo"><meta property="og:description" content="Mi cuota de IA se acababa cada vez antes. En lugar de saltar de una herramienta a otra, los he puesto a trabajar juntos: un modelo hace, otro aconseja y otro revisa."><meta property="og:url" content="https://www.pablospena.com/blog/claude-y-codex-en-el-mismo-equipo/">
+<meta property="article:published_time" content="2026-12-07T00:00:00Z"><meta property="article:author" content="Pablo Suárez Peña">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Blog de Pablo Suárez Peña" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog.css"><link rel="stylesheet" href="/controls.css"><script src="/blog.js" defer></script></head>
+<body class="article-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><a class="site-name" href="/">Pablo Suárez Peña</a><nav aria-label="Navegación principal"><a href="/#sobre-mi">Perspectiva</a><a href="/#proyectos">Proyectos</a><a href="/#recorrido">Recorrido</a><a href="/#actividad">GitHub</a><a href="/blog/" aria-current="true">Blog</a><a class="nav-talk" href="/#contacto">Hablemos</a></nav></header>
+<main id="contenido">
+  <article class="journal-article"><a class="back-link" href="/blog/">Volver al blog</a><header class="article-header"><h1>Claude y Codex, en el mismo equipo</h1><p class="article-summary">Mi cuota de IA se acababa cada vez antes. En lugar de saltar de una herramienta a otra, los he puesto a trabajar juntos: un modelo hace, otro aconseja y otro revisa.</p><p class="entry-meta"><span>Trabajo</span><time datetime="2026-12-07">7 de diciembre de 2026</time><span>4 min de lectura</span></p></header><div class="article-prose"><p><img src="/assets/uploads/claude-y-codex.webp#portada" alt="Ilustración de un apretón de manos entre un brazo naranja de puntos y otro formado por una malla blanca, con el texto «Claude y Codex, en el mismo equipo»." loading="lazy" /></p>
+<p>Mi cuota de IA se acababa cada vez antes. Y no eran imaginaciones mías.</p>
+<p>Uso Cursor casi a diario y, en los últimos meses, cada mes me dura menos. Hago lo mismo de siempre, trabajo igual, y aun así el contador se vacía antes. ¿Sube el precio de la IA o gastamos más rápido porque los modelos hacen cada vez más por detrás? Seguramente las dos cosas.</p>
+<h2>Saltar de una herramienta a otra</h2>
+<p>Mi solución era básica: cuando se acababa Cursor, abría Claude. Cuando se acababa Claude, abría Codex. Así he seguido trabajando, y también con mis cosas personales.</p>
+<p>Las tres funcionan genial, pero las sesiones son cortas y los planes, cada vez más restrictivos. Acabas viviendo pendiente de cuánto te queda, y eso quita las ganas de usar algo que debería ayudarte. Además, mi forma de repartir el trabajo la decidía el contador: usaba la herramienta que todavía tenía saldo, fuera o no la que mejor encajaba con la tarea.</p>
+<p>Me puse a investigar y leí mucha teoría sobre cómo gastar menos tokens: prompts más cortos, menos contexto, modelos pequeños para tareas simples. Todo con sentido, pero nada me cambiaba el día a día.</p>
+<h2>El plugin que me hizo clic</h2>
+<p>Un día leí que Codex se podía integrar directamente dentro de Claude Code, con <a href="https://github.com/openai/codex-plugin-cc">un plugin oficial de OpenAI</a>. Y me hizo clic: ¿y si en vez de tres herramientas que compiten, las pongo a trabajar como un equipo?</p>
+<p>Tenía sentido, así que lo probé. La idea es que cada modelo tenga un papel y no todos hagan de todo.</p>
+<h2>Quién hace qué</h2>
+<h3>Quien trabaja</h3>
+<p>Claude Code con Sonnet. Hace el trabajo de volumen: leer el código, escribir los cambios y ejecutar lo que haga falta. Es donde se van más tokens, así que quiero que ahí esté un modelo que rinda bien sin ser el más caro.</p>
+<h3>Quien aconseja</h3>
+<p>El comando <code>/advisor</code> añade un modelo más potente que no ejecuta nada. Solo entra en los momentos clave: antes de elegir un enfoque, cuando el trabajo se atasca y antes de darlo por terminado. Aconseja, no manda.</p>
+<h3>Quien revisa</h3>
+<p>El plugin de Codex, instalado dentro del propio Claude Code. Con <code>/codex:review</code> da una segunda opinión desde otra familia de modelos, con otros puntos ciegos. La revisión es de solo lectura: señala lo que ve y no toca el código. Y gasta los límites de mi cuenta de ChatGPT, no los de Claude.</p>
+<h2>Cómo conectarlo</h2>
+<p>Necesitas Claude Code, Node.js 18.18 o posterior y una cuenta de ChatGPT o una clave de la API de OpenAI. Dentro de Claude Code, estos son los pasos que indica el repositorio del plugin:</p>
+<pre><code>/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup
+</code></pre>
+<p>El último comando comprueba si Codex está listo. Después ya puedes pedir una revisión de tus cambios con <code>/codex:review</code>. Si son muchos archivos, puede tardar, y para eso está la opción <code>--background</code>.</p>
+<p>El plugin tiene más comandos. <code>/codex:adversarial-review</code> sirve para cuestionar una decisión concreta de diseño, y <code>/codex:rescue</code> para pasarle a Codex una tarea o un fallo que se resiste.</p>
+<h2>Lo que me convence</h2>
+<ul>
+<li>El modelo caro solo opina cuando aporta valor.</li>
+<li>Quien revisa no piensa igual que quien escribió.</li>
+<li>El gasto se reparte entre dos proveedores en vez de agotar uno detrás de otro.</li>
+<li>Todo ocurre en el mismo sitio, sin saltar de herramienta.</li>
+</ul>
+<h2>Cuándo no lo uso</h2>
+<p>No lo uso para todo. En tareas pequeñas, tres modelos opinando es pagar de más. Cambiar un texto o ajustar un estilo no necesita un consejo ni una segunda revisión.</p>
+<p>Lo reservo para cambios de arquitectura, código crítico y bugs que se resisten. Son los casos en los que equivocarse de enfoque sale caro y una mirada distinta puede ahorrar bastante tiempo.</p>
+<h2>Lo que todavía no sé</h2>
+<p>Llevo unas semanas usándolo y el rendimiento me parece muy bueno. Aún no tengo cifras de ahorro, así que lo iré midiendo y lo contaré aquí, sea bueno o malo.</p>
+<p>Pero algo ya ha cambiado. Antes me preguntaba «¿qué modelo uso hoy?». Ahora me pregunto «¿quién tiene que opinar en cada paso?».</p>
+<p>Y hay una segunda vía: Inferencia de IA en Resizes. La estoy probando integrada en Cursor y, de momento, promete, pero eso da para otra nota :)</p>
+<p>¿Cómo gestionas tú el gasto en IA? ¿Combinas herramientas o sigues con una sola? Si quieres contármelo, <a href="mailto:pablosuarezpena4it@outlook.com">escríbeme</a> o búscame en <a href="https://www.linkedin.com/in/pablospena/">LinkedIn</a>.</p>
+</div></article>
+  <nav class="article-more" aria-label="Seguir leyendo"><a class="more-newer" href="/blog/auditar-tambien-es-construir/"><span>Más reciente</span>Auditar también es parte de construir</a><a class="more-older" href="/blog/trazo-una-pizarra-para-mis-agentes/"><span>Anterior</span>Trazo: una pizarra para trabajar con mis agentes de IA</a></nav></main>
+<footer class="site-footer"><span>© Pablo Suárez Peña</span><nav aria-label="Enlaces del blog"><a href="/blog/rss.xml">RSS</a><a href="mailto:pablosuarezpena4it@outlook.com">Escríbeme</a></nav></footer>
+</body></html>

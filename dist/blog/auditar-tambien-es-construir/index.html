@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditar también es parte de construir · Pablo Suárez Peña</title><meta name="description" content="Revisamos de arriba abajo una aplicación que creíamos bien organizada y encontramos bastante que mejorar. Lo que me llevo sobre construir rápido con IA y pararse a mirar atrás."><meta name="theme-color" content="#141c21">
+<link rel="canonical" href="https://www.pablospena.com/blog/auditar-tambien-es-construir/"><meta property="og:type" content="article"><meta property="og:title" content="Auditar también es parte de construir"><meta property="og:description" content="Revisamos de arriba abajo una aplicación que creíamos bien organizada y encontramos bastante que mejorar. Lo que me llevo sobre construir rápido con IA y pararse a mirar atrás."><meta property="og:url" content="https://www.pablospena.com/blog/auditar-tambien-es-construir/">
+<meta property="article:published_time" content="2026-12-07T00:00:00Z"><meta property="article:author" content="Pablo Suárez Peña">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Blog de Pablo Suárez Peña" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog.css"><link rel="stylesheet" href="/controls.css"><script src="/blog.js" defer></script></head>
+<body class="article-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><a class="site-name" href="/">Pablo Suárez Peña</a><nav aria-label="Navegación principal"><a href="/#sobre-mi">Perspectiva</a><a href="/#proyectos">Proyectos</a><a href="/#recorrido">Recorrido</a><a href="/#actividad">GitHub</a><a href="/blog/" aria-current="true">Blog</a><a class="nav-talk" href="/#contacto">Hablemos</a></nav></header>
+<main id="contenido">
+  <article class="journal-article"><a class="back-link" href="/blog/">Volver al blog</a><header class="article-header"><h1>Auditar también es parte de construir</h1><p class="article-summary">Revisamos de arriba abajo una aplicación que creíamos bien organizada y encontramos bastante que mejorar. Lo que me llevo sobre construir rápido con IA y pararse a mirar atrás.</p><p class="entry-meta"><span>Trabajo</span><time datetime="2026-12-07">7 de diciembre de 2026</time><span>3 min de lectura</span></p></header><div class="article-prose"><p><img src="/assets/uploads/auditar-es-construir.webp#portada" alt="Ilustración de varias hojas con código y un diagrama de bloques, examinadas con una lupa, con el texto «Auditar también es parte de construir»." loading="lazy" /></p>
+<p>Llevamos ya un tiempo trabajando en una aplicación para un cliente. Un proyecto que ha ido creciendo poco a poco y que, desde el principio, quisimos hacer bien: con una arquitectura clara, con decisiones pensadas y con una base sólida sobre la que ir construyendo.</p>
+<p>Hace unas semanas nos paramos a revisarlo entero. Y aun teniéndolo bien organizado, encontramos bastantes cosas que mejorar.</p>
+<p>No lo cuento como una confesión. Creo que es una consecuencia directa de construir software con IA, y que nos va a tocar cada vez más a quienes ya nos apoyamos en ella.</p>
+<h2>Un proyecto real no va en línea recta</h2>
+<p>Si miro atrás, las decisiones que tomamos desde nuestro lado eran las correctas para lo que se nos pedía en cada momento. Pero el cliente aprende, su negocio cambia y lo que ayer era prioridad hoy se redefine. Una pantalla se plantea de una forma y a las dos semanas se replantea. Un flujo se reordena.</p>
+<p>Y está bien que sea así. Las necesidades del cliente son las que son, y responder rápido es clave para que esté contento con el trabajo.</p>
+<h2>Lo que cada cambio deja detrás</h2>
+<p>Aquí es donde la IA lo cambia todo. Hoy generar código es muy rápido. Una funcionalidad nueva sale en horas, y eso nos permite acompañar cada cambio de dirección sin que el cliente tenga que esperar.</p>
+<p>El problema es que el código anterior no desaparece solo. Cada giro puede dejar algo detrás:</p>
+<ul>
+<li>Una pieza que ya no usa nadie.</li>
+<li>Una regla que acaba escrita en dos sitios.</li>
+<li>Un comentario que describe algo que ya no es así.</li>
+<li>Un flujo que parecía cerrado y se quedó a medias.</li>
+</ul>
+<p>Ninguna de esas cosas es grave por separado. Juntas, y con el tiempo, hacen que el proyecto cueste más de entender.</p>
+<p>Y no solo a ti. Los agentes con los que trabajas también leen ese código y pueden acabar apoyándose en lo que ya no debería estar ahí. Una regla duplicada, por ejemplo, invita a cambiar una copia y olvidar la otra.</p>
+<h2>La auditoría</h2>
+<p>Por eso hicimos una auditoría completa. Revisamos el proyecto de arriba abajo, área por área, y salieron decenas de puntos concretos.</p>
+<p>Empezamos por lo que podía tener impacto real y reforzamos los controles para que cada cambio pase por lint, tipos y tests antes de entrar. Así lo básico se comprueba siempre, sin depender de que alguien se acuerde.</p>
+<p>Yo he estado metido de lleno en ese refactor, y ha sido de lo más útil que he hecho en el proyecto.</p>
+<h2>Cuanto más rápido avanzas, más toca pararse</h2>
+<p>Lo que me llevo es esto: trabajar con IA no te exime de pararte. Al contrario. Cuanto más rápido puedes avanzar, más importante es reservar momentos para mirar atrás con calma.</p>
+<p>Nosotros ya trabajamos sabiendo que las decisiones del cliente van a ir variando con el tiempo, y asumimos desde el principio que esas variaciones habrá que revisarlas más adelante. No lo vemos como un fallo, sino como parte del proceso para dejar algo estable y robusto.</p>
+<p>Generar es la parte fácil. Revisar, decidir qué se queda y qué se va, y dejar el código coherente es lo que marca la diferencia en nuestro día a día.</p>
+<p>¿Cada cuánto te paras a auditar lo que has construido? Si quieres contármelo, <a href="mailto:pablosuarezpena4it@outlook.com">escríbeme</a> o búscame en <a href="https://www.linkedin.com/in/pablospena/">LinkedIn</a>.</p>
+</div></article>
+  <nav class="article-more" aria-label="Seguir leyendo"><a class="more-newer" href="/blog/agentes-para-cambiar-de-proyecto/"><span>Más reciente</span>Agentes para cambiar de proyecto sin perder el contexto</a><a class="more-older" href="/blog/claude-y-codex-en-el-mismo-equipo/"><span>Anterior</span>Claude y Codex, en el mismo equipo</a></nav></main>
+<footer class="site-footer"><span>© Pablo Suárez Peña</span><nav aria-label="Enlaces del blog"><a href="/blog/rss.xml">RSS</a><a href="mailto:pablosuarezpena4it@outlook.com">Escríbeme</a></nav></footer>
+</body></html>

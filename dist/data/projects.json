@@ -81,8 +81,8 @@
         "en": "A CRM connecting sales and delivery: companies, leads, opportunities, orders, projects and invoices in one place."
       },
       "category": {
-        "es": "Producto · CRM",
-        "en": "Product · CRM"
+        "es": "Producto, CRM",
+        "en": "Product, CRM"
       },
       "stack": [
         "React",

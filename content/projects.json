@@ -36,7 +36,7 @@
     "siarem": {
       "title": "Siarem",
       "group": "products",
-      "category": { "es": "Producto · CRM", "en": "Product · CRM" },
+      "category": { "es": "Producto, CRM", "en": "Product, CRM" },
       "description": {
         "es": "Un CRM para conectar ventas y entrega: empresas, leads, oportunidades, pedidos, proyectos y facturas en un mismo lugar.",
         "en": "A CRM connecting sales and delivery: companies, leads, opportunities, orders, projects and invoices in one place."

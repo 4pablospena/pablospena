@@ -10,13 +10,13 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const chapters = new Map([...document.querySelectorAll('main > .chapter')].map(section => [section.id, section]));
 const homes = new Map();
 let copy = {
-  'sobre-mi': ['01 / perspectiva', 'El criterio detrás del código.', 'Personas, producto y agentes de IA. Cómo conecto lo que aprendo con lo que construyo.', 'Explorar mi perspectiva'],
-  proyectos: ['02 / proyectos', 'Ideas que ya tienen código.', 'Aplicaciones personales, agentes de IA y automatizaciones. Los proyectos que voy construyendo, desde GitHub.', 'Entrar al laboratorio'],
-  recorrido: ['03 / recorrido', 'Cada etapa suma.', 'De liderar equipos a desarrollar producto en Resizes. Las experiencias que dan forma a mi manera de trabajar.', 'Ver el recorrido'],
-  herramientas: ['04 / stack', 'Las herramientas. El criterio.', 'TypeScript, Vue, Python y un entorno de desarrollo con Codex, Cursor y Claude Code. Siempre en evolución.', 'Explorar el stack'],
-  actividad: ['04 / github', 'El código, en movimiento.', 'Contribuciones, actividad reciente y repositorios, en vivo desde GitHub.', 'Ver actividad'],
-  blog: ['05 / blog', 'Lo que voy aprendiendo.', 'Notas personales y de trabajo. Proyectos, ideas y lo que pasa fuera de la pantalla.', 'Leer el blog'],
-  contacto: ['hablemos', 'Una conversación puede ser el inicio.', 'Producto, desarrollo o agentes de IA. Encuentra mi correo y mis perfiles para seguir la conversación.', 'Abrir contacto']
+  'sobre-mi': ['Perspectiva', 'El criterio detrás del código.', 'Personas, producto y agentes de IA. Cómo conecto lo que aprendo con lo que construyo.', 'Explorar mi perspectiva'],
+  proyectos: ['Proyectos', 'Ideas que ya tienen código.', 'Aplicaciones personales, agentes de IA y automatizaciones. Los proyectos que voy construyendo, desde GitHub.', 'Entrar al laboratorio'],
+  recorrido: ['Recorrido', 'Cada etapa suma.', 'De liderar equipos a desarrollar producto en Resizes. Las experiencias que dan forma a mi manera de trabajar.', 'Ver el recorrido'],
+  herramientas: ['Stack', 'Las herramientas. El criterio.', 'TypeScript, Vue, Python y un entorno de desarrollo con Codex, Cursor y Claude Code. Siempre en evolución.', 'Explorar el stack'],
+  actividad: ['GitHub', 'El código, en movimiento.', 'Contribuciones, actividad reciente y repositorios, en vivo desde GitHub.', 'Ver actividad'],
+  blog: ['Blog', 'Lo que voy aprendiendo.', 'Notas personales y de trabajo. Proyectos, ideas y lo que pasa fuera de la pantalla.', 'Leer el blog'],
+  contacto: ['Hablemos', 'Una conversación puede ser el inicio.', 'Producto, desarrollo o agentes de IA. Encuentra mi correo y mis perfiles para seguir la conversación.', 'Abrir contacto']
 };
 const spanishCopy = copy;
 let selected = '', currentSection = null, lastFocus = null;
@@ -214,13 +214,13 @@ let deckContent = {
 };
 const spanishDeckContent = deckContent;
 const englishCopy = {
-  'sobre-mi': ['01 / perspective', 'The thinking behind the code.', 'People, product and AI agents. How I connect what I learn with what I build.', 'Explore my perspective'],
-  proyectos: ['02 / projects', 'Ideas that already have code.', 'Personal apps, AI agents and automations. What I’m building, from GitHub.', 'Enter the lab'],
-  recorrido: ['03 / journey', 'Every stage adds something.', 'From leading teams to building product at Resizes. The experiences shaping how I work.', 'See the journey'],
-  herramientas: ['04 / stack', 'The tools. The judgement.', 'TypeScript, Vue, Python and a development environment with Codex, Cursor and Claude Code. Always evolving.', 'Explore the stack'],
-  actividad: ['04 / github', 'Code, in motion.', 'Contributions, recent activity and repositories, live from GitHub.', 'See activity'],
-  blog: ['05 / blog', 'What I’m learning.', 'Personal and work notes. Projects, ideas and life away from the screen.', 'Read the blog'],
-  contacto: ['say hello', 'A conversation can be the beginning.', 'Product, development or AI agents. Find my email and profiles and keep the conversation going.', 'Open contact']
+  'sobre-mi': ['Perspective', 'The thinking behind the code.', 'People, product and AI agents. How I connect what I learn with what I build.', 'Explore my perspective'],
+  proyectos: ['Projects', 'Ideas that already have code.', 'Personal apps, AI agents and automations. What I’m building, from GitHub.', 'Enter the lab'],
+  recorrido: ['Journey', 'Every stage adds something.', 'From leading teams to building product at Resizes. The experiences shaping how I work.', 'See the journey'],
+  herramientas: ['Stack', 'The tools. The judgement.', 'TypeScript, Vue, Python and a development environment with Codex, Cursor and Claude Code. Always evolving.', 'Explore the stack'],
+  actividad: ['GitHub', 'Code, in motion.', 'Contributions, recent activity and repositories, live from GitHub.', 'See activity'],
+  blog: ['Blog', 'What I’m learning.', 'Personal and work notes. Projects, ideas and life away from the screen.', 'Read the blog'],
+  contacto: ['Say hello', 'A conversation can be the beginning.', 'Product, development or AI agents. Find my email and profiles and keep the conversation going.', 'Open contact']
 };
 const englishDeckContent = {
   'sobre-mi': [['product', 'First, the problem.', 'I come from working with people and leading teams. Before writing code, I want to understand what the person using it needs.'], ['development', 'From understanding to building.', 'At Resizes I build product and expand my platform knowledge. Learning, testing and improving are the same work.'], ['agents', 'Autonomy with judgement.', 'I want to give agents context, memory and boundaries. Useful AI for real tasks, with room for what needs a person.']],
@@ -231,7 +231,7 @@ const englishDeckContent = {
 };
 let activeLocale = 'es';
 const languageButton = document.querySelector('.lang-switch');
-const pointLabels = { sobremi: ['perspectiva', 'perspective'], proyectos: ['proyectos', 'projects'], recorrido: ['recorrido', 'journey'], herramientas: ['stack', 'stack'], actividad: ['GitHub', 'GitHub'], blog: ['blog', 'blog'], contacto: ['hablemos', 'say hello'] };
+const pointLabels = { sobremi: ['perspectiva', 'perspective'], proyectos: ['proyectos', 'projects'], recorrido: ['recorrido', 'journey'], herramientas: ['stack', 'stack'], actividad: ['GitHub', 'GitHub'], blog: ['blog', 'blog'], contacto: ['Hablemos', 'say hello'] };
 function setLocale(locale) {
   activeLocale = locale;
   const english = locale === 'en';
@@ -239,7 +239,6 @@ function setLocale(locale) {
   deckContent = english ? englishDeckContent : spanishDeckContent;
   document.documentElement.lang = locale;
   document.querySelector('#hero-title').innerHTML = english ? 'From an idea,<br>a product.<br><em>For repetitive work,<br>an agent.</em>' : 'De una idea,<br>un producto.<br><em>De lo repetitivo,<br>un agente.</em>';
-  document.querySelector('.hero-note').textContent = english ? 'Development with intention. Automation with judgement.' : 'Desarrollo con intención. Automatizo con criterio.';
   const eyebrowLink = document.querySelector('.eyebrow a');
   if (eyebrowLink) eyebrowLink.textContent = '@ Resizes';
   document.querySelector('.hero-cta button').textContent = english ? 'Say hello' : 'Hablemos';
@@ -258,7 +257,6 @@ function setLocale(locale) {
     point.setAttribute('aria-label', text);
   });
   window.PSPFeeds?.setLocale(locale);
-  window.PSPReveal?.(document.querySelector('#hero-title'));
   if (dialog.open && currentSection) {
     if (currentSection.id === 'proyectos') window.PSPFeeds?.hydrateProjects(currentSection, activeLocale);
     modalTitle.textContent = copy[currentSection.id][0];
