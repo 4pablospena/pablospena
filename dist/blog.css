@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --bg: #141c21;
-  --raised: #19232a;
-  --text: #e6ebe7;
-  --muted: #a7b0ab;
-  --faint: #8d9891;
-  --accent: #b7c3b0;
-  --warm: #e5a974;
+  --bg: #1e1a16;
+  --raised: #25211c;
+  --text: #eee8e3;
+  --muted: #b2aca7;
+  --faint: #99948e;
+  --accent: #dfb783;
+  --warm: #f0c893;
   --line: #ffffff1c;
   --display: 'Sora', sans-serif;
   font: 400 16px/1.6 'Manrope', sans-serif;
@@ -56,12 +56,12 @@ main { width: min(100% - 40px, 760px); margin: 0 auto; padding: 56px 0 72px; }
 .journal-empty { color: var(--muted); padding: 28px 0; }
 
 /* Las portadas traen el título dibujado arriba: se muestra solo la ilustración. */
-.cover, .article-prose img[src$='#portada'] { display: block; width: 100%; aspect-ratio: 100 / 62; height: auto; object-fit: cover; object-position: bottom; border-radius: 6px; background: #121212; }
+.cover, .article-prose img[src$='#portada'] { display: block; width: 100%; aspect-ratio: 100 / 62; height: auto; object-fit: cover; object-position: bottom; border-radius: 6px; background: #15110d; }
 
 .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 20px; color: var(--muted); font-size: 14px; }
 .article-header h1 { margin: 0 0 20px; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.15; letter-spacing: -.045em; }
 .article-summary { margin: 0 0 20px; color: var(--muted); font-size: 19px; line-height: 1.6; }
-.article-prose { padding-top: 32px; overflow-wrap: break-word; color: #c5cfd1; font-size: 17px; line-height: 1.8; }
+.article-prose { padding-top: 32px; overflow-wrap: break-word; color: #d1ccc6; font-size: 17px; line-height: 1.8; }
 .article-prose h1, .article-prose h2, .article-prose h3, .article-prose h4 { margin: 44px 0 16px; color: var(--text); line-height: 1.25; letter-spacing: -.035em; }
 .article-prose h1, .article-prose h2 { font-size: 27px; }
 .article-prose h3 { font-size: 20px; margin-top: 30px; }
@@ -104,3 +104,5 @@ main { width: min(100% - 40px, 760px); margin: 0 auto; padding: 56px 0 72px; }
   .article-more { grid-template-columns: 1fr; }
   .more-older { grid-column: auto; }
 }
+
+.site-header .site-name { color: #f0c893; }

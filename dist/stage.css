@@ -1,0 +1,63 @@
+/* Portada: palabra gigante detrás, retrato delante y titular en dos columnas. */
+html.scene-ready { --sand: #f0c893; --paper: #efe9df; --bar: 92px; --fit: 11.5vw; --word: min(var(--fit), 24svh); background: #14120f; }
+/* En español la palabra más larga pide un cuerpo menor */
+html.scene-ready:lang(es) { --fit: 9vw; }
+html.scene-ready .hero { background: radial-gradient(90% 80% at 62% 30%, #4a443a 0%, #26221d 45%, #121110 100%); }
+html.scene-ready .hero .scrim { display: none; }
+.stage-light, .stage-word { display: none; }
+
+/* Luz de ventana y grano por encima de la foto, para que compartan atmósfera con el fondo */
+html.scene-ready .stage-light { display: block; position: absolute; z-index: 2; inset: -10% -10% 0 30%; filter: blur(14px); mix-blend-mode: soft-light; opacity: .8; transform: skewX(-16deg); pointer-events: none;
+  background: linear-gradient(90deg, transparent 0 18%, #ffdca866 19% 33%, transparent 34% 37%, #ffdca880 38% 55%, transparent 56% 60%, #ffdca84d 61% 74%, transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 85%); mask-image: linear-gradient(180deg, #000 30%, transparent 85%); }
+html.scene-ready .hero .portrait-stack::after { content: ''; position: absolute; z-index: 2; inset: 0; opacity: .16; mix-blend-mode: overlay; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Palabra de fondo: todas al mismo cuerpo, el que permite caber a la más larga */
+html.scene-ready .stage-word { display: grid; position: absolute; inset: 0 0 auto; margin: 0; justify-items: center; align-items: center; height: var(--word); font: 600 var(--word)/1 'Sora', sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+html.scene-ready .stage-word span { grid-area: 1 / 1; padding-top: .12em; margin-top: -.12em; background: linear-gradient(180deg, #fff0d2 14%, #dcbb88 55%, #7d6a4e 92%); -webkit-background-clip: text; background-clip: text; color: transparent; animation: stage-word 15s cubic-bezier(.2,.7,.2,1) infinite both; }
+html.scene-ready .stage-word span:nth-child(2) { animation-delay: -12s; }
+html.scene-ready .stage-word span:nth-child(3) { animation-delay: -9s; }
+html.scene-ready .stage-word span:nth-child(4) { animation-delay: -6s; }
+html.scene-ready .stage-word span:nth-child(5) { animation-delay: -3s; }
+@keyframes stage-word { 0% { opacity: 0; transform: translateY(.08em); filter: blur(12px); } 4%, 18% { opacity: 1; transform: none; filter: blur(0); } 20%, 100% { opacity: 0; transform: translateY(-.05em); filter: blur(10px); } }
+@media (prefers-reduced-motion: reduce) { html.scene-ready .stage-word span { animation: none; } html.scene-ready .stage-word span + span { display: none; } }
+
+html.scene-ready .hero .portrait-surface { z-index: 1; animation: none; mask-image: none; -webkit-mask-image: none; }
+html.scene-ready .hero .portrait-surface .portrait { object-fit: contain; object-position: center bottom; filter: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+
+html.scene-ready .hero :is(.wordmark, h1, h1 em, .eyebrow, .eyebrow a) { color: var(--sand); }
+html.scene-ready .hero h1 em { font-style: normal; font-weight: 400; }
+html.scene-ready .hero .hero-cta button { border-color: var(--sand); background: var(--sand); color: #17130e; }
+
+@media (min-width: 1001px) {
+  html.scene-ready .hero .portrait-stack { position: absolute; inset: 0; }
+  html.scene-ready .hero::before { content: ''; position: absolute; z-index: 2; inset: 12px; border: 1px solid #f0c89338; border-radius: 14px; pointer-events: none; }
+  html.scene-ready .stage-word { top: 80px; }
+  html.scene-ready .hero .portrait-surface { position: absolute; inset: auto auto var(--bar) 50%; height: calc(100svh - var(--bar) - 140px); width: calc((100svh - var(--bar) - 140px) * 1.054); transform: translateX(-50%); }
+  /* Dos columnas gemelas ancladas abajo: idea → producto a la izquierda, repetitivo → agente a la derecha */
+  html.scene-ready .hero .headline { --col: 336px; position: absolute; inset: auto 56px calc(var(--bar) + 28px); height: auto; min-height: 0; max-width: none; margin: 0; display: grid; grid-template-columns: var(--col) 1fr var(--col); grid-template-rows: repeat(3, auto); transform: none; opacity: 1; visibility: visible; pointer-events: none; }
+  html.scene-ready .hero .headline > * { pointer-events: auto; }
+  /* Primera línea de cada mitad, ligera; la respuesta, grande y dorada */
+  html.scene-ready .hero .headline h1 { grid-area: 1 / 1 / 2 / 4; position: relative; margin: 0; font-size: clamp(32px, min(3.5vw, 6svh), 60px); font-weight: 600; line-height: 1.12; letter-spacing: -.04em; white-space: nowrap; color: var(--sand); text-shadow: 0 2px 24px #000a; pointer-events: none; }
+  html.scene-ready .hero .headline h1 em { position: absolute; top: 0; right: 0; display: block; width: var(--col); text-align: right; font-weight: 600; color: var(--sand); }
+  html.scene-ready .hero .headline h1::first-line, html.scene-ready .hero .headline h1 em::first-line { font-size: .56em; font-weight: 400; letter-spacing: -.015em; color: var(--paper); }
+  html.scene-ready .hero .headline .hero-intro, html.scene-ready .hero .headline .eyebrow { align-self: stretch; margin: 22px 0 0; padding-top: 20px; border-top: 1px solid #f0c89340; }
+  html.scene-ready .hero .headline .hero-intro { grid-area: 2 / 1; max-width: none; font-size: 14px; line-height: 1.65; color: #cfc7ba; text-shadow: 0 1px 12px #000; }
+  html.scene-ready .hero .headline .hero-cta { grid-area: 3 / 1; margin: 20px 0 0; }
+  html.scene-ready .hero .headline .eyebrow { grid-area: 2 / 3 / 4 / 4; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; font: 400 clamp(17px, 1.5vw, 22px)/1.3 'Sora', sans-serif; letter-spacing: -.02em; color: var(--paper); text-shadow: 0 2px 24px #000c; }
+  html.scene-ready .hero .eyebrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #f0c89355; border-radius: 4px; background: #14120fb3; font: 600 14px/1 'Manrope', sans-serif; letter-spacing: 0; color: var(--sand); text-decoration: none; text-shadow: none; }
+  html.scene-ready .hero .eyebrow a:hover { border-color: var(--sand); }
+}
+@media (min-width: 1001px) and (max-height: 760px) {
+  html.scene-ready .hero .headline .hero-intro, html.scene-ready .hero .headline .eyebrow { margin-top: 14px; padding-top: 12px; }
+  html.scene-ready .hero .headline .hero-intro { font-size: 13px; line-height: 1.5; }
+  html.scene-ready .hero .headline .hero-cta { margin-top: 12px; }
+}
+@media (max-width: 1000px) {
+  html.scene-ready { --word: var(--fit); }
+  html.scene-ready .stage-word { top: 92px; }
+  html.scene-ready .hero .portrait-stack { mask-image: none; -webkit-mask-image: none; }
+  html.scene-ready .hero .portrait-surface { top: 108px; left: 0; width: 100%; height: 262px; }
+  html.scene-ready .hero .headline { padding-top: 36px; }
+}
