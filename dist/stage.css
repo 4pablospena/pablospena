@@ -10,6 +10,8 @@ html.scene-ready .stage-light { display: block; position: absolute; z-index: 2; 
   background: linear-gradient(90deg, transparent 0 18%, #ffdca866 19% 33%, transparent 34% 37%, #ffdca880 38% 55%, transparent 56% 60%, #ffdca84d 61% 74%, transparent 75%);
   -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 85%); mask-image: linear-gradient(180deg, #000 30%, transparent 85%); }
 /* Fondo vivo (stage-bg.js); sin WebGL quedan los destellos de .stage-light */
+/* El atributo hidden manda también antes de que cargue scene.js */
+.scene-ready .scene-preview[hidden] { display: none; }
 .stage-flow { display: none; }
 html.stage-flow-on .stage-flow { display: block; position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 html.stage-flow-on .stage-light { display: none; }
