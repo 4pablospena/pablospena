@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De los agentes a la app, sin perder el trabajo · Pablo Suárez Peña</title><meta name="description" content="Grok Bot y Cursor se van de mi flujo y quería conservar el proceso de después de cada reunión. Así construí Resizes Meetings con nuestra propia inferencia."><meta name="theme-color" content="#1e1a16">
+<link rel="canonical" href="https://www.pablospena.com/blog/resizes-meetings/"><meta property="og:type" content="article"><meta property="og:title" content="De los agentes a la app, sin perder el trabajo"><meta property="og:description" content="Grok Bot y Cursor se van de mi flujo y quería conservar el proceso de después de cada reunión. Así construí Resizes Meetings con nuestra propia inferencia."><meta property="og:url" content="https://www.pablospena.com/blog/resizes-meetings/">
+<meta property="article:published_time" content="2026-12-15T00:00:00Z"><meta property="article:author" content="Pablo Suárez Peña">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Blog de Pablo Suárez Peña" href="/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog.css?v=10"><link rel="stylesheet" href="/controls.css?v=10"><script src="/blog.js" defer></script></head>
+<body class="article-page"><a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><a class="site-name" href="/">Pablo Suárez Peña</a><nav aria-label="Navegación principal"><a href="/#sobre-mi">Perspectiva</a><a href="/#proyectos">Proyectos</a><a href="/#recorrido">Recorrido</a><a href="/#actividad">GitHub</a><a href="/blog/" aria-current="true">Blog</a><a class="nav-talk" href="/#contacto">Hablemos</a></nav></header>
+<main id="contenido">
+  <article class="journal-article"><a class="back-link" href="/blog/">Volver al blog</a><header class="article-header"><h1>De los agentes a la app, sin perder el trabajo</h1><p class="article-summary">Grok Bot y Cursor se van de mi flujo y quería conservar el proceso de después de cada reunión. Así construí Resizes Meetings con nuestra propia inferencia.</p><p class="entry-meta"><span>Trabajo</span><time datetime="2026-12-15">15 de diciembre de 2026</time><span>3 min de lectura</span></p></header><div class="article-prose"><p><img src="/assets/uploads/resizes-meetings.webp#portada" alt="Ilustración de una mano que tira a una papelera de dos pequeños robots etiquetados Grok Bot y Cursor, junto a un portátil que muestra la app Resizes Meetings con notas, tareas, una pull request y los iconos de Discord y GitHub, con el texto «De los agentes a la app, sin perder el trabajo»." loading="lazy" /></p>
+<p>La semana pasada compartí mi flujo de trabajo ideal: llegar a las reuniones con contexto y conseguir que los acuerdos acabaran documentados y convertidos en tareas.</p>
+<p>Por un cambio de circunstancias, voy a dejar de usar Grok Bot y mi suscripción de Cursor. Me había acostumbrado a trabajar así y quería conservar el proceso.</p>
+<p>Por eso he construido una app para mantener la parte que viene después de cada reunión.</p>
+<h2>Un sistema que funcionaba, pero con dependencias</h2>
+<p>El sistema anterior funcionaba bien, pero tenía dependencias.</p>
+<p>Partía de los resúmenes de Fathom, así que necesitaba tener acceso y que el propietario de la reunión permitiera compartirlos. Después, un agente revisaba el correo de forma programada para encontrar el resumen y continuar. La reunión podía haber terminado, pero el siguiente paso dependía de cuándo volviera a ejecutarse.</p>
+<p>Las automatizaciones en la nube dependían además del token del bot. Y todo era mi configuración personal: dentro de Resizes solo la aprovechaba yo.</p>
+<p>En Resizes ya usamos nuestra propia inferencia y yo tenía curiosidad por volver a resolver el problema. Con esas dos cosas empecé Resizes Meetings.</p>
+<h2>Construido por partes</h2>
+<p>Lo fui construyendo por partes. Primero probé el modelo de transcripción. Después trabajé en los resúmenes y afiné el prompt hasta conseguir unas notas que encajaran con nuestra forma de trabajar.</p>
+<p>Para mí no bastaba con un texto bien redactado. Las notas tenían que distinguir lo comentado de lo acordado y separar los próximos pasos de las tareas concretas. También quería evitar que el modelo completara responsables o fechas que nadie había mencionado. Y cada nota permite volver al fragmento de la transcripción que la respalda.</p>
+<p>Con esa base conecté el resto. El resumen llega al canal de Discord que corresponde. La documentación de la reunión se propone en GitHub mediante una pull request a nuestra base de conocimiento y wiki. Y los acuerdos se convierten en tareas en los repositorios y proyectos de cada cliente.</p>
+<p>Una tarea rara vez se entiende solo con lo que se dijo en una reunión. Por eso, al prepararla, la app consulta también el repositorio y el proyecto. Así tiene en cuenta el trabajo existente al definir la descripción, el alcance y los criterios de aceptación.</p>
+<p>La documentación llega en una PR que podemos corregir antes de incorporarla.</p>
+<p>Ahora puedo grabar, transcribir y generar las notas desde la propia app, sin esperar a que un agente encuentre un correo. El flujo está disponible para todo el equipo.</p>
+<h2>Adaptarse es una aptitud</h2>
+<p>Todo evoluciona muy rápido y, hoy más que nunca, las cosas cambian de una semana para otra. Adaptarse a ello es una aptitud que tenemos que fortalecer cada día más.</p>
+<p>En mi caso, haber trabajado antes en el proceso me ayudó mucho a construir la app. Sabía qué información necesitaba conservar, dónde debía quedar y qué requería revisión. Ese trabajo sigue sirviendo aunque cambien las herramientas.</p>
+<p>¿Qué cambio os ha obligado a adaptaros últimamente?</p>
+<p>#InteligenciaArtificial #Productividad #GestiónDeProyectos #DesarrolloDeSoftware</p>
+<p>Si quieres contármelo, <a href="mailto:pablosuarezpena4it@outlook.com">escríbeme</a> o búscame en <a href="https://www.linkedin.com/in/pablospena/">LinkedIn</a>.</p>
+</div></article>
+  <nav class="article-more" aria-label="Seguir leyendo"><a class="more-older" href="/blog/agentes-para-cambiar-de-proyecto/"><span>Anterior</span>Agentes para cambiar de proyecto sin perder el contexto</a></nav></main>
+<footer class="site-footer"><span>© Pablo Suárez Peña</span><nav aria-label="Enlaces del blog"><a href="/blog/rss.xml">RSS</a><a href="mailto:pablosuarezpena4it@outlook.com">Escríbeme</a></nav></footer>
+</body></html>
