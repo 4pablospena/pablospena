@@ -1,6 +1,16 @@
 {
   "posts": [
     {
+      "slug": "resizes-meetings",
+      "title": "De los agentes a la app, sin perder el trabajo",
+      "summary": "Grok Bot y Cursor se van de mi flujo y quería conservar el proceso de después de cada reunión. Así construí Resizes Meetings con nuestra propia inferencia.",
+      "date": "2026-12-15",
+      "category": "trabajo",
+      "minutes": 3,
+      "url": "/blog/resizes-meetings/",
+      "cover": "/assets/uploads/resizes-meetings.webp#portada"
+    },
+    {
       "slug": "agentes-para-cambiar-de-proyecto",
       "title": "Agentes para cambiar de proyecto sin perder el contexto",
       "summary": "Cada reunión deja una cola de trabajo alrededor. Hace un mes y medio rediseñé ese ciclo con agentes que preparan, documentan y proponen, mientras las decisiones siguen siendo mías.",
