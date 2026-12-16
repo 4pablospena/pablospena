@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.github.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=10"><link rel="stylesheet" href="/content.css?v=10"><link rel="stylesheet" href="/scene.css?v=10"><link rel="stylesheet" href="/live.css?v=10"><link rel="stylesheet" href="/projects.css?v=10"><link rel="stylesheet" href="/controls.css?v=10"><link rel="stylesheet" href="/stage.css?v=16">
+<!-- La maquetación final se aplica antes del primer pintado; sin esto se veía un instante la portada sin estilos de escena -->
+<script>document.documentElement.classList.add('scene-ready')</script>
+<link rel="stylesheet" href="/style.css?v=10"><link rel="stylesheet" href="/content.css?v=10"><link rel="stylesheet" href="/scene.css?v=10"><link rel="stylesheet" href="/live.css?v=10"><link rel="stylesheet" href="/projects.css?v=10"><link rel="stylesheet" href="/controls.css?v=10"><link rel="stylesheet" href="/stage.css?v=17">
 <script src="/feeds.js" defer></script><script src="/scene.js" defer></script>
 </head>
 <body>
@@ -28,7 +30,7 @@
   <button type="button" class="face-point" data-preview="blog"><span class="point-label">blog</span></button>
   <button type="button" class="face-point nav-talk" data-preview="contacto"><span class="point-label">hablemos</span></button>
 </nav>
-<aside id="scene-preview" class="scene-preview" aria-live="polite">
+<aside id="scene-preview" class="scene-preview" aria-live="polite" hidden>
   <span class="preview-index">un mapa de lo que soy</span>
   <h2 class="preview-title">Todo empieza aquí.</h2>
   <p class="preview-copy">Explora los puntos del retrato. Detrás de cada uno, una parte de mi historia.</p>
